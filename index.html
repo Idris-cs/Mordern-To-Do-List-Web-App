@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do-List</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-top">
+      <div class="logo-block">
+        <h1>My To Do List</h1>
+        <p>Productivity Looks Good On You!!! </p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-num" id="totalCount">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="doneCount" style="color:var(--accent3)">0</div>
+            <div class="stat-label">Done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="pendCount" style="color:var(--accent2)">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀</button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap" style="margin-top:16px;">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+  </header>
+
+  <!-- ── ADD TASK ────────────────────────────────────────────────────────── -->
+  <div class="add-card">
+    <div class="add-card-title">Add Task</div>
+
+    <div class="input-row">
+      <input
+        type="text"
+        class="main-input"
+        id="taskInput"
+        placeholder="Task title..."
+        onkeydown="if(event.key==='Enter') addTask()"
+      >
+      <select id="prioritySelect">
+        <option value="High">🔴 High</option>
+        <option value="Medium" selected>🟡 Medium</option>
+        <option value="Low">🟢 Low</option>
+      </select>
+    </div>
+
+    <div class="input-row">
+      <select id="categorySelect">
+        <option value="General">📁 General</option>
+        <option value="Study">📚 Study</option>
+        <option value="Work">💼 Work</option>
+        <option value="Personal">🏠 Personal</option>
+        <option value="DSA">🔗 DSA</option>
+      </select>
+      <input type="date" id="dateInput">
+      <button class="btn" onclick="addTask()">+ Add Task</button>
+    </div>
+  </div>
+
+  <!-- ── CONTROLS ────────────────────────────────────────────────────────── -->
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search tasks..." oninput="renderTasks()">
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab active" onclick="setFilter('all', this)">All</button>
+      <button class="tab" onclick="setFilter('pending', this)">Pending</button>
+      <button class="tab" onclick="setFilter('done', this)">Done</button>
+    </div>
+
+    <select class="sort-select" id="sortSelect" onchange="renderTasks()">
+      <option value="none">Sort: Default</option>
+      <option value="priority">Priority</option>
+      <option value="date">Due Date</option>
+      <option value="alpha">A → Z</option>
+    </select>
+
+    <button class="btn btn-ghost btn-sm" onclick="clearCompleted()">Clear Done</button>
+  </div>
+
+  <!-- ── TASK LIST ───────────────────────────────────────────────────────── -->
+  <div class="task-list" id="taskList"></div>
+
+</div><!-- /.app -->
+
+<!-- DSA Info Badge -->
+<div class="dsa-badge">
+  <span>DSA Concepts Used:</span><br>
+  Arrays · Objects · Linear Search<br>
+  Sorting · Filtering · LocalStorage<br>
+  String Matching · Drag & Drop
+</div>
+
+<!-- JavaScript -->
+<script src="app.js"></script>
+
+</body>
+</html>
